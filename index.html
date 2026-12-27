@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyberpunk RED // Night City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scan"></div>
+<header><div><div class="logo">CYBERPUNK <b>RED</b></div><small>NIGHT CITY // CAMPAIGN NETWORK</small></div><div id="who" class="muted">OFFLINE</div></header>
+<main>
+<section id="auth" class="panel">
+<h2>ACESSO À REDE</h2><p class="muted">Entre ou crie uma conta para acessar sua campanha.</p>
+<div class="grid"><label>E-MAIL<input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></label><label>SENHA<input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label></div>
+<div class="actions"><button id="signup">CRIAR CONTA</button><button id="login" class="secondary">ENTRAR</button></div><p id="authmsg" class="muted"></p>
+</section>
+<section id="app" hidden>
+<nav><button data-view="campaign" class="active">CAMPANHA</button><button data-view="character">MINHA FICHA</button><button data-view="master">PAINEL DO MESTRE</button><button id="logout" class="secondary">SAIR</button></nav>
+<section id="campaign" class="panel view">
+<h2>REDE DE CAMPANHAS</h2>
+<div class="grid"><label>CRIAR CAMPANHA<input id="newcampaign" placeholder="Nome da campanha"></label><div class="align"><button id="createcampaign">CRIAR COMO MESTRE</button></div><label>CÓDIGO DE CONVITE<input id="invite" placeholder="Código da campanha"></label><div class="align"><button id="joincampaign" class="secondary">ENTRAR NA CAMPANHA</button></div></div>
+<div class="card"><h3>CAMPANHA ATIVA</h3><div id="activecampaign" class="muted">Nenhuma campanha selecionada.</div></div>
+<div id="campaignlist"></div>
+</section>
+<section id="character" class="panel view" hidden>
+<h2>FICHA DO PERSONAGEM</h2><p class="muted">Sua ficha fica vinculada à campanha ativa e visível ao mestre.</p>
+<div class="grid"><label>NOME<input id="charname" placeholder="Nome do personagem"></label><label>ROLE<select id="role"></select></label><label>JOGADOR<input id="playername" placeholder="Seu nome"></label><label>ORIGEM<input id="origin" placeholder="História / origem"></label></div>
+<h3>ATRIBUTOS</h3><div id="stats" class="stats"></div>
+<div class="hpbox"><div><small>PV MÁXIMOS</small><strong id="hpmax">60</strong></div><label>PV ATUAIS<input id="hpcurrent" type="number" value="60"></label></div>
+<h3>PERÍCIAS</h3><div id="skills"></div>
+<div class="actions"><button id="savechar">SALVAR FICHA NA CAMPANHA</button></div><p id="charmsg" class="muted"></p>
+</section>
+<section id="master" class="panel view" hidden>
+<h2>PAINEL DO MESTRE // ESCUDO DIGITAL</h2>
+<div class="card"><h3>PERSONAGENS DA CAMPANHA</h3><div id="roster" class="muted">Selecione uma campanha que você mestra.</div></div>
+<div class="grid"><label>ANOTAÇÕES<textarea id="notes" placeholder="Pistas, NPCs, cenas, segredos..."></textarea></label><div><h3>DIFICULDADES (DV)</h3><table><tr><td>Fácil</td><td>9</td></tr><tr><td>Média</td><td>13</td></tr><tr><td>Desafiadora</td><td>15</td></tr><tr><td>Difícil</td><td>17</td></tr><tr><td>Muito difícil</td><td>21</td></tr><tr><td>Heroica</td><td>24</td></tr><tr><td>Lendária</td><td>29</td></tr></table></div></div>
+<div class="actions"><button id="savenotes">SALVAR ANOTAÇÕES</button></div>
+<h3>INIMIGOS</h3><div class="grid"><label>NOME<input id="enemyname" placeholder="Nome"></label><label>TIPO<input id="enemytype" placeholder="Gangue, corp..."></label><label>PV<input id="enemyhp" type="number" value="30"></label><label>ARMADURA<input id="enemyarmor" type="number" value="7"></label><label>ARMA / ATAQUE<input id="enemyattack" placeholder="Arma e dano"></label><label>OBSERVAÇÕES<input id="enemynotes" placeholder="Táticas, habilidades..."></label></div><div class="actions"><button id="addenemy">CADASTRAR INIMIGO</button></div><div id="enemies"></div>
+</section>
+</section>
+</main>
+<footer>CYBERPUNK RED FAN TOOL // NIGHT CITY NEVER SLEEPS</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
